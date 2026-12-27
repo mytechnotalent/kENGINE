@@ -1,0 +1,59 @@
+{"type": "map", "version": "1.10", "tiledversion": "1.12.2", "orientation": "orthogonal", "renderorder": "right-down",
+ "width": 10, "height": 7, "tilewidth": 128, "tileheight": 128, "infinite": false, "compressionlevel": -1,
+ "nextlayerid": 8, "nextobjectid": 10,
+ "properties": [{"name": "schema_version", "type": "int", "value": 1}],
+ "tilesets": [{"firstgid": 1, "name": "tiles", "image": "../tiles.png", "imagewidth": 512, "imageheight": 512, "tilewidth": 128, "tileheight": 128, "columns": 4, "tilecount": 16, "margin": 0, "spacing": 0}],
+ "layers": [
+  {"id": 1, "name": "sectors", "type": "tilelayer", "width": 10, "height": 7, "x": 0, "y": 0, "opacity": 1, "visible": true, "data": [
+    0,0,0,0,0,0,0,0,0,0,
+    0,1,1,1,1,0,1,1,1,0,
+    0,1,1,1,1,0,1,1,1,0,
+    0,1,1,1,1,2,1,1,1,0,
+    0,1,1,1,1,0,1,1,1,0,
+    0,1,1,1,1,0,1,1,1,0,
+    0,0,0,0,0,0,0,0,0,0
+   ]},
+  {"id": 2, "name": "walls", "type": "tilelayer", "width": 10, "height": 7, "x": 0, "y": 0, "opacity": 1, "visible": true, "data": [
+    1,1,1,1,1,1,1,1,1,1,
+    1,0,0,0,0,1,0,0,0,1,
+    1,0,0,0,0,1,0,0,0,1,
+    1,0,0,0,0,13,0,0,0,1,
+    1,0,0,0,0,1,0,0,0,1,
+    1,0,0,0,0,1,0,0,0,1,
+    1,1,1,1,1,1,1,1,1,1
+   ]},
+  {"id": 3, "name": "floors", "type": "tilelayer", "width": 10, "height": 7, "x": 0, "y": 0, "opacity": 1, "visible": true, "data": [
+    0,0,0,0,0,0,0,0,0,0,
+    0,5,5,5,5,0,5,5,5,0,
+    0,5,5,5,5,0,5,5,5,0,
+    0,5,5,5,5,5,5,5,5,0,
+    0,5,5,5,5,0,5,5,5,0,
+    0,5,5,5,5,0,5,5,5,0,
+    0,0,0,0,0,0,0,0,0,0
+   ]},
+  {"id": 4, "name": "ceilings", "type": "tilelayer", "width": 10, "height": 7, "x": 0, "y": 0, "opacity": 1, "visible": false, "data": [
+    0,0,0,0,0,0,0,0,0,0,
+    0,9,9,9,9,0,9,9,9,0,
+    0,9,9,9,9,0,9,9,9,0,
+    0,9,9,9,9,9,9,9,9,0,
+    0,9,9,9,9,0,9,9,9,0,
+    0,9,9,9,9,0,9,9,9,0,
+    0,0,0,0,0,0,0,0,0,0
+   ]},
+  {"id": 5, "name": "sector_defs", "type": "objectgroup", "draworder": "topdown", "x": 0, "y": 0, "opacity": 1, "visible": true, "objects": [
+    {"id": 1, "name": "room", "type": "sector", "x": 192, "y": -64, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 1}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 3}, {"name": "tag", "type": "int", "value": 0}]},
+    {"id": 2, "name": "door", "type": "sector", "x": 320, "y": -64, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 2}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 0}, {"name": "tag", "type": "int", "value": 1}]}
+   ]},
+  {"id": 6, "name": "things", "type": "objectgroup", "draworder": "topdown", "x": 0, "y": 0, "opacity": 1, "visible": true, "objects": [
+    {"id": 3, "name": "", "type": "player_start", "x": 320, "y": 448, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true},
+    {"id": 4, "name": "", "type": "item_shells", "x": 192, "y": 192, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true},
+    {"id": 5, "name": "", "type": "item_health", "x": 576, "y": 704, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true},
+    {"id": 6, "name": "", "type": "enemy_grunt", "x": 960, "y": 320, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true}
+   ]},
+  {"id": 7, "name": "linedefs", "type": "objectgroup", "draworder": "topdown", "x": 0, "y": 0, "opacity": 1, "visible": true, "objects": [
+    {"id": 7, "name": "door", "type": "", "x": 640, "y": 384, "width": 0, "height": 0, "rotation": 0, "visible": true, "polyline": [{"x": 0, "y": 0}, {"x": 0, "y": 128}], "properties": [{"name": "special", "type": "int", "value": 1}, {"name": "tag", "type": "int", "value": 1}]},
+    {"id": 8, "name": "door", "type": "", "x": 768, "y": 384, "width": 0, "height": 0, "rotation": 0, "visible": true, "polyline": [{"x": 0, "y": 0}, {"x": 0, "y": 128}], "properties": [{"name": "special", "type": "int", "value": 1}, {"name": "tag", "type": "int", "value": 1}]},
+    {"id": 9, "name": "exit", "type": "", "x": 1024, "y": 640, "width": 0, "height": 0, "rotation": 0, "visible": true, "polyline": [{"x": 0, "y": 0}, {"x": 128, "y": 0}], "properties": [{"name": "special", "type": "int", "value": 3}, {"name": "tag", "type": "int", "value": 0}]}
+   ]}
+ ]
+}

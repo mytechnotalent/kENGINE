@@ -1,0 +1,15 @@
+# Commands for lldb; run them with make debug.
+breakpoint set --name bag_add --condition 'item == 5'
+run
+bt
+frame variable
+print b->count
+print *b
+print sizeof(b->items) / sizeof(b->items[0])
+watchpoint set variable b->hp
+continue
+frame select 0
+print *b
+watchpoint delete --force
+continue
+quit

@@ -1,0 +1,22 @@
+# kENGINE starter palette - GIMP palette format
+# Draft: final colors are chosen with Aseprite.
+GIMP Palette
+Name: kENGINE
+Columns: 8
+#
+ 24  24  24 near black
+ 56  56  56 dark gray
+ 96  96  96 gray
+160 160 160 light gray
+245 245 245 white
+128  32  32 dark red
+200  48  48 red
+255 128  64 orange
+200 160  32 gold
+ 48 128  48 green
+ 96 200  96 light green
+ 32  96 160 blue
+ 64 160 220 light blue
+128  64 160 purple
+200 120 200 pink
+120  80  48 brown

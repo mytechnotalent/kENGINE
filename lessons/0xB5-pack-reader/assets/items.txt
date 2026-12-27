@@ -1,0 +1,2 @@
+item medkit 25
+item armor 50

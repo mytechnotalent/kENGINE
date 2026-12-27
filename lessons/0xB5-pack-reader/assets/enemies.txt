@@ -1,0 +1,2 @@
+enemy imp 30
+enemy brute 90

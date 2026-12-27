@@ -1,0 +1,15 @@
+# What changed for the player. The newest version comes first.
+# Every change begins with new, changed or fixed.
+version 1.0.0
+new: The screen shakes and flashes red when you are hurt.
+new: A short white flash shows that you picked something up.
+new: Sparks fly where a shot lands.
+new: You hear your own footsteps.
+fixed: A lift could rise under one shoulder and trap you.
+version 0.9.0
+new: Six levels, from The Gatehouse to The Warden.
+new: Four weapons and seven kinds of enemies.
+new: Three difficulties: easy, normal and hard.
+new: Three save slots.
+new: Options for volume, mouse speed, view angle and fullscreen.
+new: Every key can be changed.

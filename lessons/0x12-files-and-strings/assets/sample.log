@@ -1,0 +1,34 @@
+INFO  kENGINE log started
+INFO  loading assets/sample.log
+INFO  window 800x450
+WARN  texture cache is 80% full
+INFO  map 1 loaded
+INFO  entities: 42
+ERROR cannot open assets/missing.png
+INFO  falling back to placeholder
+INFO  player spawned at 400,225
+WARN  frame took 24 ms
+INFO  frame took 4 ms
+INFO  frame took 3 ms
+ERROR null entity in damage pass
+INFO  skipping entity 0
+INFO  enemy 7 took 10 damage
+INFO  enemy 7 hp: 40
+WARN  ammo low: 3 shells
+INFO  pickup shotgun
+INFO  weapon switched
+INFO  sector 12 light: 144
+INFO  door tag 3 opened
+ERROR sector 99 not found
+INFO  defaulting to sector 0
+INFO  save slot 1 written
+WARN  save slot 1 is 92% full
+INFO  music stream paused
+INFO  volume: 100%
+INFO  frame took 5 ms
+INFO  frame took 4 ms
+INFO  shutdown requested
+INFO  unloading 8 sounds
+INFO  unloading 3 textures
+INFO  closing audio device
+INFO  bye

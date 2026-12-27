@@ -1,0 +1,10 @@
+# kind  name  value
+item medkit 25
+item armor 50
+enemy imp 30
+enmy brute 90
+weapon pistol 12
+weapon shotgun 35
+level dungeon 3
+level ruins 4
+level boss 2

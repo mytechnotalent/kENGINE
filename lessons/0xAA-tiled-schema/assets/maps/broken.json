@@ -1,0 +1,73 @@
+{
+  "type": "map", "version": "1.10", "orientation": "orthogonal", "renderorder": "right-down", "infinite": false,
+  "width": 10, "height": 8, "tilewidth": 64, "tileheight": 64, "tilesets": [], "nextlayerid": 8, "nextobjectid": 8,
+  "properties": [
+    {"name": "author", "type": "string", "value": "Kevin Thomas"},
+    {"name": "map_version", "type": "int", "value": 1},
+    {"name": "par_time", "type": "int", "value": 90},
+    {"name": "schema_version", "type": "int", "value": 1},
+    {"name": "title", "type": "string", "value": "The Dungeon"}
+  ],
+  "layers": [
+    {"id": 1, "name": "sectors", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 10, "height": 8,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0, 2, 2, 2, 2, 0,
+        0, 1, 1, 1, 0, 2, 2, 2, 2, 0,
+        0, 1, 1, 1, 1, 2, 2, 2, 2, 0,
+        0, 0, 0, 0, 0, 0, 3, 0, 0, 0,
+        0, 3, 3, 3, 3, 3, 3, 3, 3, 0,
+        0, 3, 3, 3, 3, 3, 3, 3, 3, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]},
+    {"id": 2, "name": "wals", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 10, "height": 8,
+      "data": [
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 0, 0, 0, 1, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 1, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 1, 1, 1, 0, 1, 1, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+      ]},
+    {"id": 3, "name": "floors", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 10, "height": 8,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]},
+    {"id": 4, "name": "ceilings", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 10, "height": 8,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]},
+    {"id": 5, "name": "sector_defs", "type": "objectgroup", "draworder": "topdown", "visible": true, "opacity": 1, "x": 0, "y": 0,
+      "objects": [
+        {"id": 1, "name": "", "type": "sector", "x": 0, "y": 0, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 1}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 3}]},
+        {"id": 2, "name": "", "type": "sector", "x": 0, "y": 0, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 2}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 3}, {"name": "tag", "type": "int", "value": 1}]},
+        {"id": 3, "name": "", "type": "sector", "x": 0, "y": 0, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 3}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 2}]}
+      ]},
+    {"id": 6, "name": "things", "type": "objectgroup", "draworder": "topdown", "visible": true, "opacity": 1, "x": 0, "y": 0,
+      "objects": [
+        {"id": 4, "name": "start", "type": "player_start", "x": 96, "y": 96, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true},
+        {"id": 5, "name": "imp", "type": "enemy_imp", "x": 480, "y": 160, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true},
+        {"id": 6, "name": "pistol", "type": "item_pistol", "x": 160, "y": 352, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true}
+      ]},
+    {"id": 7, "name": "linedefs", "type": "objectgroup", "draworder": "topdown", "visible": true, "opacity": 1, "x": 0, "y": 0,
+      "objects": [
+        {"id": 7, "name": "", "type": "door", "x": 320, "y": 192, "width": 0, "height": 0, "rotation": 0, "visible": true, "properties": [{"name": "special", "type": "int", "value": 1}, {"name": "tag", "type": "int", "value": 1}], "polyline": [{"x": 0, "y": 0}, {"x": 0, "y": 64}]}
+      ]}
+  ]
+}

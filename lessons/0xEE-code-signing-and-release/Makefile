@@ -1,0 +1,187 @@
+# =============================================================
+# FILE: Makefile
+#
+# DESCRIPTION:
+# Build Lesson 0xEE of the kENGINE book with clang and raylib.
+#
+# BRIEF:
+# Compiles every source file in src/ into one executable, and
+# every file in tests/ and tools/ into a program in build/.
+#
+# AUTHOR: Kevin Thomas
+# CREATION DATE: December 26, 2026
+# UPDATE DATE: December 26, 2026
+# =============================================================
+
+# Compiler: clang when available, otherwise the system C compiler
+CC := $(if $(shell command -v clang 2>/dev/null),clang,cc)
+CFLAGS := -std=c11 -O2 -Wall -Wextra -Wpedantic
+
+# raylib location: Homebrew on macOS, pkg-config elsewhere
+RAYLIB ?= $(shell brew --prefix raylib 2>/dev/null)
+INCLUDES := $(if $(RAYLIB),-I$(RAYLIB)/include,$(shell pkg-config --cflags raylib))
+LDFLAGS := $(if $(RAYLIB),-L$(RAYLIB)/lib -lraylib,$(shell pkg-config --libs raylib)) -lm
+
+# On macOS: put raylib into the program, and name the parts of macOS it uses
+ifeq ($(shell uname -s),Darwin)
+  ARCHIVE := $(wildcard $(RAYLIB)/lib/libraylib.a)
+  PARTS := OpenGL Cocoa IOKit QuartzCore CoreAudio CoreVideo
+endif
+ifneq ($(ARCHIVE),)
+  LDFLAGS := $(ARCHIVE) $(foreach p,$(PARTS),-framework $(p))
+  # Oldest macOS that this raylib was built for
+  MACOS_MIN ?= $(shell otool -l $(ARCHIVE) | awk '/minos/ {print $$2; exit}')
+endif
+ifneq ($(MACOS_MIN),)
+  LDFLAGS += -mmacosx-version-min=$(MACOS_MIN)
+endif
+
+# On macOS: the icon in the Dock is set through the Objective-C library
+ifeq ($(shell uname -s),Darwin)
+  LDFLAGS += -lobjc
+endif
+
+# Sources; LIB is everything a test may use, without the window code
+SRC := $(wildcard src/*.c)
+HEADERS := $(wildcard src/*.h)
+LIB := $(filter-out src/main.c src/game.c,$(SRC))
+
+# Programs that are not the game. HELPERS are parts of every tool.
+HELPERS := tools/canvas.c tools/replay.c tools/oldwalls.c
+TESTS := $(patsubst tests/%.c,build/%,$(wildcard tests/*_test.c))
+TOOLS := $(patsubst tools/%.c,build/%,$(filter-out $(HELPERS),$(wildcard tools/*.c)))
+CANVAS_LIBS := $(if $(filter Darwin,$(shell uname -s)),-framework OpenGL)
+
+# Tools that measure this computer; they need up to a minute
+MEASURE := build/frames build/memory build/loadtime \
+  build/shares build/profile build/compare build/goals
+
+# Executable (Windows needs the .exe suffix)
+ifeq ($(OS),Windows_NT)
+  BIN := kengine.exe
+else
+  BIN := kengine
+endif
+
+# The application folder, and the folders inside it
+APP := build/kENGINE.app
+CONTENTS := $(APP)/Contents
+# Tools that belong to packing
+PACKING := build/mkplist build/iconinfo build/libcheck build/parcel
+
+# The icon, and the picture it is made from
+ICON := build/kENGINE.icns
+PICTURE ?= ../../kENGINE.png
+
+# A home folder for checks, so that no file of the player is touched
+HOUSE := $(CURDIR)/build/home
+TRIAL := env HOME="$(HOUSE)" XDG_DATA_HOME= APPDATA="$(HOUSE)"
+
+# Phony targets
+.PHONY: all clean run test report measure before review manifest release \
+	check app doubleclick icon libs \
+	sign gatekeeper zip
+
+# Default target
+all: $(BIN)
+
+# Executable rule
+$(BIN): $(SRC) $(HEADERS)
+	$(CC) $(CFLAGS) $(INCLUDES) $(SRC) -o $(BIN) $(LDFLAGS)
+
+# Folder for tests and tools
+build:
+	mkdir -p build
+
+# Test rule (no window is opened)
+build/%_test: tests/%_test.c $(LIB) $(HEADERS) | build
+	$(CC) $(CFLAGS) $(INCLUDES) -Isrc $< $(LIB) -o $@ $(LDFLAGS)
+
+# Tool rule (no window is opened)
+build/%: tools/%.c $(HELPERS) $(LIB) $(HEADERS) | build
+	$(CC) $(CFLAGS) $(INCLUDES) -Isrc -Itools $< $(HELPERS) $(LIB) -o $@ $(LDFLAGS) $(CANVAS_LIBS)
+
+# Test target: every test, the real program without some files, the script
+test: $(TESTS) $(BIN) build/manifest build/relnotes
+	@for t in $(TESTS); do ./$$t || exit 1; done
+	@sh tests/missing_test.sh
+	@sh tests/build_test.sh
+
+# Manifest target: write the list of files again after a change in assets/
+manifest: build/manifest
+	./build/manifest write
+
+# Report target: run every tool that does not measure or pack
+report: $(filter-out $(MEASURE) $(PACKING) build/review,$(TOOLS))
+	@for t in $^; do ./$$t || exit 1; done
+
+# Measure target: how fast is the game on this computer?
+measure: $(MEASURE)
+	@for t in $(MEASURE); do ./$$t || exit 1; done
+
+# Before target: keep the results of today
+before: build/review
+	./build/review save
+
+# Review target: compare the game with the results that were kept
+review: build/review
+	./build/review
+
+# Release target: build, test, pack and try
+release:
+	sh build.sh
+
+# Check target: try files and saving without a window, in a home of its own
+check: $(BIN) | build
+	mkdir -p "$(HOUSE)"
+	$(TRIAL) ./$(BIN) --check
+
+# Library target: no library may come from outside macOS (macOS)
+libs: $(BIN) build/libcheck
+	otool -L $(BIN) | ./build/libcheck
+
+# Icon rule: ten pictures in one file (macOS)
+$(ICON): $(PICTURE) pack/icon.sh | build
+	sh pack/icon.sh $(PICTURE) $(ICON)
+
+# Icon target: make the icon and list what is inside
+icon: $(ICON) build/iconinfo
+	./build/iconinfo
+
+# App target: put program, assets and Info.plist into one folder (macOS)
+app: $(BIN) build/mkplist icon libs
+	rm -rf $(APP)
+	mkdir -p $(CONTENTS)/MacOS $(CONTENTS)/Resources
+	cp $(BIN) $(CONTENTS)/MacOS/kengine
+	cp -R assets $(CONTENTS)/Resources/
+	rm -f $(CONTENTS)/Resources/assets/sfx/build.sh
+	cp $(ICON) $(CONTENTS)/Resources/
+	./build/mkplist > $(CONTENTS)/Info.plist
+	plutil -replace LSMinimumSystemVersion -string \
+	  "$$(otool -l $(BIN) | awk '/minos/ {print $$2; exit}')" $(CONTENTS)/Info.plist
+	plutil -lint $(CONTENTS)/Info.plist
+
+# Sign target: seal the app without an identity, and check the seal
+sign: app
+	codesign --force --sign - $(APP)
+	codesign --verify --strict --verbose=2 $(APP)
+
+# Gatekeeper target: ask what another Mac would say; it says rejected
+gatekeeper: sign
+	-spctl --assess --verbose=2 $(APP)
+
+# Zip target: one file to hand out, and its checksum
+zip: sign build/parcel
+	sh pack/zip.sh $(APP) build/mac
+
+# Double-click target: let macOS open the app, and show what it printed
+doubleclick: sign
+	sh pack/doubleclick.sh $(APP)
+
+# Run target
+run: $(BIN)
+	./$(BIN)
+
+# Clean target
+clean:
+	rm -rf build $(BIN)

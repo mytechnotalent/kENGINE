@@ -1,0 +1,71 @@
+{
+  "type": "map", "version": "1.10", "orientation": "orthogonal", "renderorder": "right-down", "infinite": false,
+  "width": 12, "height": 8, "tilewidth": 64, "tileheight": 64, "tilesets": [], "nextlayerid": 8, "nextobjectid": 6,
+  "properties": [
+    {"name": "author", "type": "string", "value": "Kevin Thomas"},
+    {"name": "map_version", "type": "int", "value": 1},
+    {"name": "par_time", "type": "int", "value": 180},
+    {"name": "schema_version", "type": "int", "value": 1},
+    {"name": "title", "type": "string", "value": "The Boss Hall"}
+  ],
+  "layers": [
+    {"id": 1, "name": "sectors", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 12, "height": 8,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 0,
+        0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 0,
+        0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 0,
+        0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 0,
+        0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]},
+    {"id": 2, "name": "walls", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 12, "height": 8,
+      "data": [
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+      ]},
+    {"id": 3, "name": "floors", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 12, "height": 8,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]},
+    {"id": 4, "name": "ceilings", "type": "tilelayer", "visible": true, "opacity": 1, "x": 0, "y": 0, "width": 12, "height": 8,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]},
+    {"id": 5, "name": "sector_defs", "type": "objectgroup", "draworder": "topdown", "visible": true, "opacity": 1, "x": 0, "y": 0,
+      "objects": [
+        {"id": 1, "name": "", "type": "sector", "x": 0, "y": 0, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 1}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 3}]},
+        {"id": 2, "name": "", "type": "sector", "x": 0, "y": 0, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true, "properties": [{"name": "id", "type": "int", "value": 2}, {"name": "floor", "type": "float", "value": 0}, {"name": "ceil", "type": "float", "value": 5}, {"name": "tag", "type": "int", "value": 1}]}
+      ]},
+    {"id": 6, "name": "things", "type": "objectgroup", "draworder": "topdown", "visible": true, "opacity": 1, "x": 0, "y": 0,
+      "objects": [
+        {"id": 3, "name": "start", "type": "player_start", "x": 96, "y": 96, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true},
+        {"id": 4, "name": "boss", "type": "enemy_boss", "x": 544, "y": 288, "width": 0, "height": 0, "rotation": 0, "visible": true, "point": true}
+      ]},
+    {"id": 7, "name": "linedefs", "type": "objectgroup", "draworder": "topdown", "visible": true, "opacity": 1, "x": 0, "y": 0,
+      "objects": [
+        {"id": 5, "name": "", "type": "door", "x": 256, "y": 128, "width": 0, "height": 0, "rotation": 0, "visible": true, "properties": [{"name": "special", "type": "int", "value": 1}, {"name": "tag", "type": "int", "value": 1}], "polyline": [{"x": 0, "y": 0}, {"x": 0, "y": 128}]}
+      ]}
+  ]
+}

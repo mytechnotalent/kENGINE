@@ -1,0 +1,15 @@
+# The door that closed on the player's shoulder.
+# steps forward strafe turn tilt fire use weapon
+level 4 skill 0 seed 1993
+# Two cells to the right, then ahead until the door stops the player.
+run 24 0 1 0 0 0 0 0
+run 60 1 0 0 0 0 0 0
+# Open the door and wait until it is up.
+run 1 0 0 0 0 0 1 0
+run 60 0 0 0 0 0 0 0
+# Three steps on: the shoulder is under the door, the center is not.
+run 3 1 0 0 0 0 0 0
+# Stand still for five seconds.
+run 300 0 0 0 0 0 0 0
+# Walk back for half a second.
+run 30 -1 0 0 0 0 0 0

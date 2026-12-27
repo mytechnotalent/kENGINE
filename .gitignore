@@ -1,0 +1,43 @@
+# Build output
+build/
+*.o
+*.exe
+*.dSYM/
+*.app/
+__pycache__/
+
+# Lesson executables: every file without an extension, except the Makefile
+lessons/*/*
+!lessons/*/*.*
+!lessons/*/*/
+!lessons/*/Makefile
+
+# clang --analyze output, which it names after the source file
+lessons/*/*.plist
+!Info.plist
+
+# Editor leftovers
+*.bak
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Files the lessons write when they run
+*.sav
+lessons/*/settings.cfg
+lessons/*/keys.cfg
+lessons/*/save.dat
+lessons/*/loop.wav
+
+# These win over the exceptions above
+lessons/*/build/
+lessons/*/*.dSYM/
+lessons/*/*.app/
+lessons/*/*.exe
+lessons/*/*.bak
+lessons/*/*.sav
+
+# Old saves that the tests load
+!lessons/*/tests/data/*.sav
